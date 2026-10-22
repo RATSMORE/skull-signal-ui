@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://beq15518wc8gq"]
+
+[ext_resource type="Script" uid="uid://cgkldkmi1ev0b" path="res://ui.gd" id="1_3b2b5"]
+[ext_resource type="Script" uid="uid://c8pdfhstmjcas" path="res://panel.gd" id="3_g6l6n"]
+[ext_resource type="Script" uid="uid://c0fujro1n650f" path="res://ArduinoHandler.cs" id="3_qui0h"]
+
+[node name="Control" type="Control" unique_id=773000069]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3b2b5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1743982464]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7480997, 0.7480997, 0.7480996, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=200979229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1713464079]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=278169960]
+layout_mode = 2
+theme_override_constants/margin_left = 90
+theme_override_constants/margin_right = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer" unique_id=2005822158]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/separation = 86
+
+[node name="Calibration" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1246001670]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+text = "Calibrate Gantry"
+
+[node name="Start_Stop" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1732526948]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+text = "Start / Stop"
+
+[node name="Panel" type="Panel" parent="MarginContainer/MarginContainer" unique_id=1323080580]
+custom_minimum_size = Vector2(550, 550)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+script = ExtResource("3_g6l6n")
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer/Panel" unique_id=177316351]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.5
+offset_top = -11.5
+offset_right = 153.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hematoma Image from backprojection"
+
+[node name="Arduino_Handler" type="Control" parent="." unique_id=1157171442]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_qui0h")
+
+[connection signal="RequestTOFReading" from="." to="Arduino_Handler" method="_on_control_request_tof_reading"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/Calibration" to="." method="_on_calibration_pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/Start_Stop" to="." method="_on_start_stop_pressed"]
