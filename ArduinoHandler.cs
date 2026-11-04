@@ -22,7 +22,7 @@ public partial class ArduinoHandler : Control
 	{
 		if (!ArduinoPort.IsOpen)
 		{
-			GD.Print("port not opened gng");
+			//GD.Print("port not opened gng");
 			return;
 		}
 		if(ArduinoPort.BytesToRead > 0)
@@ -34,7 +34,12 @@ public partial class ArduinoHandler : Control
 	}
 	private void _on_control_request_tof_reading()
 	{
-		GD.Print("TOF: ");
+		// GD.Print("TOF: ");
 		ArduinoPort.Write("TOF");
+	}
+	private void _on_control_move_gantry()
+	{
+		GD.Print("gantry:");
+		ArduinoPort.Write("move_gantry");
 	}
 }

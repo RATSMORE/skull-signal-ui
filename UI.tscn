@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://beq15518wc8gq"]
 
 [ext_resource type="Script" uid="uid://cgkldkmi1ev0b" path="res://ui.gd" id="1_3b2b5"]
+[ext_resource type="Texture2D" uid="uid://bri2jihhoc87c" path="res://ultra_thin_graph.png" id="2_qui0h"]
 [ext_resource type="Script" uid="uid://c8pdfhstmjcas" path="res://panel.gd" id="3_g6l6n"]
 [ext_resource type="Script" uid="uid://c0fujro1n650f" path="res://ArduinoHandler.cs" id="3_qui0h"]
+[ext_resource type="Texture2D" uid="uid://b2sd7l62cqv8b" path="res://SkullSignal Logo-9.png" id="5_vrfts"]
 
 [node name="Control" type="Control" unique_id=773000069]
 layout_mode = 3
@@ -34,28 +36,44 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1713464079]
+[node name="White Background" type="ColorRect" parent="MarginContainer" unique_id=1713464079]
 layout_mode = 2
 
+[node name="SkullSignal Logo" type="TextureRect" parent="MarginContainer" unique_id=2051031146]
+self_modulate = Color(1, 1, 1, 0.42745098)
+layout_mode = 2
+texture = ExtResource("5_vrfts")
+
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=278169960]
+custom_maximum_size = Vector2(1152, 642)
 layout_mode = 2
 theme_override_constants/margin_left = 90
-theme_override_constants/margin_right = 100
+theme_override_constants/margin_right = 31
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer" unique_id=2005822158]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-theme_override_constants/separation = 86
+theme_override_constants/separation = 21
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=2066903032]
+custom_minimum_size = Vector2(450, 300)
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+texture = ExtResource("2_qui0h")
+expand_mode = 3
 
 [node name="Calibration" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1246001670]
 custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(300, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Calibrate Gantry"
 
 [node name="Start_Stop" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1732526948]
-custom_minimum_size = Vector2(200, 100)
+custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Start / Stop"
 
 [node name="Panel" type="Panel" parent="MarginContainer/MarginContainer" unique_id=1323080580]
@@ -86,6 +104,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("3_qui0h")
 
+[connection signal="MoveGantry" from="." to="Arduino_Handler" method="_on_control_move_gantry"]
 [connection signal="RequestTOFReading" from="." to="Arduino_Handler" method="_on_control_request_tof_reading"]
 [connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/Calibration" to="." method="_on_calibration_pressed"]
 [connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/Start_Stop" to="." method="_on_start_stop_pressed"]
