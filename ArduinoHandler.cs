@@ -1,3 +1,7 @@
+// Because GDscript doesn't natively have support for UART
+// communication, a C# script to interface with the arduino
+// had to be written
+
 using Godot;
 using System;
 using System.IO.Ports;
