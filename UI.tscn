@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://beq15518wc8gq"]
 
 [ext_resource type="Script" uid="uid://cgkldkmi1ev0b" path="res://ui.gd" id="1_3b2b5"]
-[ext_resource type="Texture2D" uid="uid://bri2jihhoc87c" path="res://ultra_thin_graph.png" id="2_qui0h"]
 [ext_resource type="Script" uid="uid://c8pdfhstmjcas" path="res://panel.gd" id="3_g6l6n"]
 [ext_resource type="Script" uid="uid://c0fujro1n650f" path="res://ArduinoHandler.cs" id="3_qui0h"]
 [ext_resource type="Texture2D" uid="uid://b2sd7l62cqv8b" path="res://SkullSignal Logo-9.png" id="5_vrfts"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xnnic"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ck2em"]
+bg_color = Color(0.028209336, 0.9999996, 0.23199052, 1)
 
 [node name="Control" type="Control" unique_id=773000069]
 layout_mode = 3
@@ -15,75 +20,179 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3b2b5")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1743982464]
+[node name="White Background" type="ColorRect" parent="." unique_id=1713464079]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.7480997, 0.7480997, 0.7480996, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=200979229]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="White Background" type="ColorRect" parent="MarginContainer" unique_id=1713464079]
-layout_mode = 2
-
-[node name="SkullSignal Logo" type="TextureRect" parent="MarginContainer" unique_id=2051031146]
+[node name="SkullSignal Logo" type="TextureRect" parent="." unique_id=2051031146]
 self_modulate = Color(1, 1, 1, 0.42745098)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("5_vrfts")
+stretch_mode = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=278169960]
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=278169960]
 custom_maximum_size = Vector2(1152, 642)
-layout_mode = 2
-theme_override_constants/margin_left = 90
-theme_override_constants/margin_right = 31
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_right = 100
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer" unique_id=2005822158]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2" unique_id=2005822158]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 theme_override_constants/separation = 21
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=2066903032]
-custom_minimum_size = Vector2(450, 300)
-custom_maximum_size = Vector2(450, -1)
+[node name="Grid Progress Bar" type="VBoxContainer" parent="MarginContainer2/VBoxContainer" unique_id=2011198332]
+custom_minimum_size = Vector2(350, 350)
+propagate_maximum_size = false
 layout_mode = 2
-texture = ExtResource("2_qui0h")
-expand_mode = 3
+theme_override_constants/separation = 0
 
-[node name="Calibration" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1246001670]
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=1910776970]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar2" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=2064487834]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar3" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=1576577592]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar4" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=1600051817]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar5" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=633350227]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar6" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=351748959]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar7" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=1323919952]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar8" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=1072881306]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar9" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=1404744463]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar10" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=514029368]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="ProgressBar11" type="ProgressBar" parent="MarginContainer2/VBoxContainer/Grid Progress Bar" unique_id=780437652]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xnnic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ck2em")
+max_value = 11.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="Calibration" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=1246001670]
 custom_minimum_size = Vector2(300, 100)
 custom_maximum_size = Vector2(300, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Calibrate Gantry"
 
-[node name="Start_Stop" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1732526948]
+[node name="Start_Stop" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=1732526948]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Start / Stop"
 
-[node name="Panel" type="Panel" parent="MarginContainer/MarginContainer" unique_id=1323080580]
+[node name="Panel" type="Panel" parent="MarginContainer2" unique_id=1323080580]
 custom_minimum_size = Vector2(550, 550)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 script = ExtResource("3_g6l6n")
 
-[node name="Label" type="Label" parent="MarginContainer/MarginContainer/Panel" unique_id=177316351]
+[node name="Label" type="Label" parent="MarginContainer2/Panel" unique_id=177316351]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -106,5 +215,5 @@ script = ExtResource("3_qui0h")
 
 [connection signal="MoveGantry" from="." to="Arduino_Handler" method="_on_control_move_gantry"]
 [connection signal="RequestTOFReading" from="." to="Arduino_Handler" method="_on_control_request_tof_reading"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/Calibration" to="." method="_on_calibration_pressed"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/Start_Stop" to="." method="_on_start_stop_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/Calibration" to="." method="_on_calibration_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/Start_Stop" to="." method="_on_start_stop_pressed"]
