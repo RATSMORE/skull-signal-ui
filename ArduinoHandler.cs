@@ -46,22 +46,22 @@ public partial class ArduinoHandler : Control
 		// GD.Print("TOF: ");
 		ArduinoPort.Write("TOF");
 	}
-	private async void _on_control_move_gantry()
+	private async void _on_control_move_gantry(String direction, String duration)
 	{
 		// need to calculate the required movement, and then call the needed uart commands
 		// GD.Print("gantry:");
-		// ArduinoPort.Write("0\n");
-		// ArduinoPort.Write("300\n");
-		// ArduinoPort.Write("C\n");
+		ArduinoPort.Write(direction);
+		ArduinoPort.Write(duration);
+		ArduinoPort.Write("c\n");
 		// await ToSignal(GetTree().CreateTimer(0.5), SceneTreeTimer.SignalName.Timeout);
-		if (initial == true)
-		{
-			ArduinoPort.Write("c\n"); // first scan, so start the cycle
-			initial = false;
-			paused = false;
-		} else if (initial == false && paused){
-			ArduinoPort.Write("z\n"); // resume call
-		}
+		//if (initial == true)
+		//{
+		//	ArduinoPort.Write("c\n"); // first scan, so start the cycle
+		//	initial = false;
+		//	paused = false;
+		//} else if (initial == false && paused){
+		//	ArduinoPort.Write("z\n"); // resume call
+		//}
 		// await ToSignal(GetTree().CreateTimer(0.5), SceneTreeTimer.SignalName.Timeout);
 	}
 }

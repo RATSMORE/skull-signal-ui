@@ -1,18 +1,25 @@
 extends Control
 
+@onready var image_texture = $MarginContainer2/Panel/TextureRect
+
 #SCPI information
 const SCPI_HOST : String = "127.0.0.1"
 const SCPI_PORT : int = 19542 # default value is 19542, can be set in libreVNA-GUI
 var SCPI_stream : StreamPeerTCP = StreamPeerTCP.new()
 var SCPI_status : int
 
+var helper_file_dir = OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP).path_join("SkullSignal")
+var processor_script_dir = helper_file_dir.path_join("most_recent_scan_process.py")
+var imaging_script_dir = helper_file_dir.path_join("code_for2D_image.py")
+
+
 # coordinates for the next scan, these will be passed to movegantry
 var scan_pos_x : int = 0
 var scan_pos_y : int = 0
 
 # the number of scans per axis, will need to change as tested
-var horizontal_resolution : int = 1
-var vertical_resolution : int = 5
+var horizontal_resolution : int = 3
+var vertical_resolution : int = 3
 
 signal RequestTOFReading() # TODO: Remove TOF functionality
 signal MoveGantry() 
@@ -20,7 +27,7 @@ signal MoveGantry()
 var available_stream_bytes : int = 0
 var response : String # The string form of the response from the VNA
 
-var processor_dir = OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP).path_join("School").path_join("Capstone")
+#var processor_dir = OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP).path_join("School").path_join("Capstone")
 
 func _ready() -> void:
 	set_process(false)
@@ -49,13 +56,16 @@ func _on_calibration_pressed() -> void:
 
 func _on_start_stop_pressed() -> void:
 	#RequestTOFReading.emit()
-	MoveGantry.emit()
-	for x in range(horizontal_resolution):
-		for y in range(vertical_resolution):
-			MoveGantry.emit()
-			await VNA_frequency_sweep(x,y)
-			#await get_tree().create_timer(0.5).timeout
-			# move gantry to next scanning position
+	#MoveGantry.emit()
+	#for y in range(vertical_resolution):
+	#	for x in range(horizontal_resolution):
+	#		MoveGantry.emit("d\n","200\n")
+	#		await VNA_frequency_sweep(x,y)
+	#	MoveGantry.emit("a\n","600\n")
+		#MoveGantry.emit("w\n","2\n")
+
+	OS.execute("python",[imaging_script_dir])
+	image_texture.texture = ImageTexture.create_from_image(Image.load_from_file(helper_file_dir.path_join("image_2d.png")))
 
 func LibreVNA_calibration(): #TODO load calibration file once connected
 	# connecting to the SCPI server (Hosted by LibreVNA-GUI)
@@ -90,14 +100,14 @@ func VNA_frequency_sweep(x_pos : int, y_pos : int): # Tells the VNA to take a sw
 	send_SCPI_command("VNA:TRAC:DATA? S11") # take the contents of the most recent sweep
 	await get_tree().create_timer(0.5).timeout
 	# TODO: change the directory and file name when saving a scan to the computer
-	var processor_script_dir = OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP).path_join("School").path_join("Capstone").path_join("most_recent_scan_process.py")
-	var scan_file_path = OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP).path_join("raw_scans").path_join("scan" + str(x_pos) + str(y_pos))
+	
+	var scan_file_path = helper_file_dir.path_join("raw_scans").path_join("scan_" + str(x_pos) + "_" + str(y_pos))
 	var scan_file = FileAccess.open(scan_file_path,FileAccess.WRITE)
 	if(scan_file):
 		scan_file.store_string(response) # put the sweep data into the file
 		scan_file.close()
 		OS.execute("python",[processor_script_dir,scan_file_path])
-		print("scan" + str(x_pos) + str(y_pos) + " saved to clean files")
+		print(scan_file.get_path().get_file() + " saved to clean file path")
 	else:
 		print("bad")
 	
